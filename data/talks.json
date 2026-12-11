@@ -1,0 +1,66 @@
+[
+  {
+    "type": "oral",
+    "title": "Adjacency-Aware Graph Transformers for Learning Mesh Dynamics",
+    "authors": "Md Yasir Arafat, Wissem Inoubli, Saïd Jabbour",
+    "venue": "IEEE RAAICON 2026, JUST, Jashore, Bangladesh",
+    "date": "2026-09-18",
+    "when": "18 September 2026"
+  },
+  {
+    "type": "poster",
+    "title": "Learning Physics from Shape: AI Models for Mesh Simulation",
+    "authors": "Md Yasir Arafat, Wissem Inoubli, Saïd Jabbour",
+    "venue": "SEARCH 2026, Amiens, France",
+    "date": "2026-11-03",
+    "when": "3 November 2026"
+  },
+  {
+    "type": "poster",
+    "title": "Adjacency-Aware Graph Transformers for Learning Mesh Dynamics",
+    "authors": "Md Yasir Arafat, Wissem Inoubli, Saïd Jabbour",
+    "venue": "IA2 2026, Le Touquet-Paris-Plage, France",
+    "date": "2026-10-19",
+    "when": "19–23 October 2026"
+  },
+  {
+    "type": "poster",
+    "title": "A Machine Learning-Driven IoT-Enabled Activity Monitoring System for Chronic Disease Prediction and Personalized Diet Planning",
+    "authors": "",
+    "venue": "[ICETSD 2026 — International Conference on Emerging Technology in Science and Development](https://icetsd.just.edu.bd/), JUST, Bangladesh",
+    "date": "2026",
+    "when": "2026"
+  },
+  {
+    "type": "abstract",
+    "title": "Scalable Graph Neural Network for Learning Mesh Graphs",
+    "authors": "Md Yasir Arafat",
+    "venue": "NCCIA-2025 — National Conference on Computing and Information Automation, JUST, Jashore, Bangladesh",
+    "date": "2025-06-20",
+    "when": "20 June 2025"
+  },
+  {
+    "type": "oral",
+    "title": "Deep Graph Representation Learning on Non-Uniform 3D Objects: Thesis Hypothesis",
+    "authors": "Md Yasir Arafat",
+    "venue": "JDD'25 — Journée des Doctorants",
+    "date": "2025-06-17",
+    "when": "17 June 2025"
+  },
+  {
+    "type": "oral",
+    "title": "Scalable Graph Representation Learning",
+    "authors": "Md Yasir Arafat",
+    "venue": "MAIA IA-Optim",
+    "date": "2025-06-04",
+    "when": "4 June 2025"
+  },
+  {
+    "type": "poster",
+    "title": "Learning 3D Molecular Representation: A Graph Transformer Approach",
+    "authors": "Md Yasir Arafat",
+    "venue": "2SIC Conference, UPJV, Amiens, France",
+    "date": "2025-07-10",
+    "when": "10–12 July 2025"
+  }
+]

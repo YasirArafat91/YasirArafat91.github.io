@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin — Site data</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/style.css?v=202612121415">
+<style>
+  body { padding: 0 !important; background: var(--surface); }
+  .admin { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  .admin h1 { font-family: var(--display); font-size: 2rem; margin-bottom: 0.25rem; }
+  .lead { color: var(--ink-soft); margin-bottom: 1.25rem; }
+  .tabs { display: flex; gap: 0.4rem; margin-bottom: 1.25rem; flex-wrap: wrap; }
+  .tab { font: inherit; font-size: 0.85rem; font-weight: 600; padding: 0.5rem 1rem; border-radius: 6px; border: 1px solid var(--rule); background: var(--white); color: var(--ink-soft); cursor: pointer; }
+  .tab.active { background: var(--blue); border-color: var(--blue); color: white; }
+  .card { background: var(--white); border: 1px solid var(--rule); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+  .card h2 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: 0.08em; color: var(--ink-muted); margin-bottom: 1rem; }
+  .fields { display: grid; grid-template-columns: 1fr 1fr; gap: 0.9rem 1.1rem; }
+  .field.wide { grid-column: 1 / -1; }
+  label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-soft); margin-bottom: 0.3rem; }
+  label .req { color: #b91c1c; }
+  input, textarea, select { width: 100%; font: inherit; font-size: 0.9rem; padding: 0.55rem 0.7rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--white); color: var(--ink); }
+  input:focus, textarea:focus, select:focus { outline: none; border-color: var(--blue); }
+  textarea { min-height: 76px; resize: vertical; }
+  .hint { font-size: 0.75rem; color: var(--ink-muted); margin-top: 0.3rem; line-height: 1.45; }
+  .preview { margin-top: 1.1rem; padding: 0.9rem 1rem; border: 1px dashed var(--rule); border-radius: 8px; }
+  .preview-label { font-family: var(--mono); font-size: 0.68rem; color: var(--ink-muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.5rem; }
+  .preview .reviews-grid { grid-template-columns: minmax(0, 360px); }
+  .actions { display: flex; gap: 0.6rem; margin-top: 1rem; flex-wrap: wrap; align-items: center; }
+  button.btn { font: inherit; font-size: 0.86rem; font-weight: 600; padding: 0.6rem 1.2rem; border-radius: 6px; border: 1px solid var(--blue); background: var(--blue); color: white; cursor: pointer; }
+  button.btn.secondary { background: var(--white); color: var(--blue); }
+  button.small { font: inherit; font-size: 0.74rem; font-weight: 600; padding: 0.28rem 0.65rem; border-radius: 5px; border: 1px solid var(--rule); background: var(--white); color: var(--ink-soft); cursor: pointer; }
+  button.small.danger { color: #b91c1c; border-color: #fecaca; }
+  button:disabled { opacity: 0.5; cursor: default; }
+  .msg { font-size: 0.85rem; white-space: pre-wrap; }
+  .msg.ok { color: #047857; } .msg.err { color: #b91c1c; }
+  .entry { display: flex; gap: 1rem; align-items: flex-start; padding: 0.65rem 0; border-bottom: 1px solid var(--rule); }
+  .entry:last-child { border-bottom: none; }
+  .entry .when { font-family: var(--mono); font-size: 0.74rem; color: var(--blue); min-width: 92px; padding-top: 0.15rem; }
+  .entry .what { flex: 1; font-size: 0.88rem; color: var(--ink-soft); }
+  .entry .what strong { color: var(--ink); font-weight: 600; }
+  .entry .btns { display: flex; gap: 0.35rem; flex-shrink: 0; }
+  .entry.editing { background: var(--blue-light); margin: 0 -0.75rem; padding: 0.65rem 0.75rem; border-radius: 6px; }
+  .editing-note { font-size: 0.82rem; color: var(--blue); font-weight: 600; }
+  .offline { background: #fef3c7; border: 1px solid #fcd34d; color: #92400e; border-radius: 8px; padding: 1rem 1.25rem; }
+  @media (max-width: 680px) { .fields { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<div class="admin">
+  <h1>Site data</h1>
+  <p class="lead">Add or edit entries, check the preview, then publish. Changes appear on <a href="index.html" target="_blank">localhost</a> right away.</p>
+
+  <div id="offline" class="offline" hidden>
+    This form only works on your own computer. In the website folder run <code>python3 admin.py</code>,
+    then open <a href="http://localhost:8000/admin.html">http://localhost:8000/admin.html</a>.
+  </div>
+
+  <div id="app" hidden>
+    <div class="tabs" id="tabs"></div>
+
+    <form class="card" id="entryForm" novalidate>
+      <h2 id="formTitle">New entry</h2>
+      <div class="fields" id="fields"></div>
+      <div class="preview"><div class="preview-label">Preview</div><div id="preview"></div></div>
+      <div class="actions">
+        <button class="btn" type="submit" id="saveBtn">Save entry</button>
+        <button class="btn secondary" type="button" id="cancelBtn" hidden>Cancel editing</button>
+        <span class="msg" id="saveMsg"></span>
+      </div>
+    </form>
+
+    <div class="card">
+      <h2>Publish</h2>
+      <p class="hint" style="margin-top:0;">Commits everything in <code>data/</code> and pushes it to GitHub with your git login.</p>
+      <div class="actions">
+        <button class="btn" type="button" id="publishBtn">Publish to GitHub</button>
+        <span class="msg" id="pubMsg"></span>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2><span id="listTitle">Entries</span> (<span id="count">0</span>) · <a id="pageLink" href="#" target="_blank" style="text-transform:none;letter-spacing:0;">view page →</a></h2>
+      <div id="list"></div>
+    </div>
+  </div>
+</div>
+
+<script src="assets/js/render.js?v=202612121415"></script>
+<script>
+const $ = id => document.getElementById(id);
+let SCHEMAS = {}, current = null, items = [], editIndex = null;
+
+async function api(path, body) {
+  const res = await fetch(path, body ? { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body) } : {});
+  const data = await res.json().catch(() => ({}));
+  if (!res.ok) throw new Error(data.error || `Error ${res.status}`);
+  return data;
+}
+
+// ── form <-> entry ──
+const linkToLine = l => l && l.url ? `${l.label} | ${l.url}` : '';
+function fieldHtml(f) {
+  const id = `f_${f.name}`, req = f.required ? ' <span class="req">*</span>' : '';
+  const wide = ['textarea', 'links', 'list'].includes(f.type) || ['title', 'authors', 'venue', 'note', 'text'].includes(f.name);
+  let input;
+  if (f.type === 'select') input = `<select id="${id}">${f.options.map(o => `<option>${o}</option>`).join('')}</select>`;
+  else if (['textarea', 'links', 'list'].includes(f.type)) input = `<textarea id="${id}" placeholder="${f.type === 'links' ? 'DOI | https://doi.org/…' : ''}"></textarea>`;
+  else input = `<input id="${id}" ${f.type === 'number' || f.type === 'year' ? 'inputmode="numeric"' : ''} placeholder="${{ year: '2026', date: '2026-12', number: '0' }[f.type] || ''}">`;
+  return `<div class="field${wide ? ' wide' : ''}"><label for="${id}">${f.label}${req}</label>${input}${f.hint ? `<p class="hint">${escapeHtml(f.hint)}</p>` : ''}</div>`;
+}
+function readForm() {
+  const out = {};
+  for (const f of SCHEMAS[current].fields) {
+    const v = $(`f_${f.name}`).value;
+    if (f.type === 'list') out[f.name] = v.split('\n').map(s => s.trim()).filter(Boolean);
+    else if (f.type === 'links') out[f.name] = v.split('\n').map(s => s.trim()).filter(Boolean)
+      .map(line => { const [label, ...u] = line.split('|'); return { label: label.trim(), url: u.join('|').trim() }; });
+    else if (f.type === 'link') { const [label, ...u] = v.split('|'); out[f.name] = v.trim() ? { label: label.trim(), url: u.join('|').trim() } : null; }
+    else out[f.name] = v.trim();
+  }
+  return out;
+}
+function fillForm(item) {
+  for (const f of SCHEMAS[current].fields) {
+    const v = item ? item[f.name] : undefined, el = $(`f_${f.name}`);
+    if (f.type === 'list') el.value = (v || []).join('\n');
+    else if (f.type === 'links') el.value = (v || []).map(linkToLine).join('\n');
+    else if (f.type === 'link') el.value = linkToLine(v);
+    else if (f.type === 'select') el.value = v ?? f.options[0];
+    else el.value = v ?? '';
+  }
+  preview();
+}
+
+// ── preview: drawn with the same code as the public pages ──
+function preview() {
+  const e = readForm(), box = $('preview');
+  try {
+    if (current === 'activities') box.innerHTML = activitiesHtml([{ date: e.date || '—', text: e.text || 'Your text…' }]);
+    if (current === 'publications') box.innerHTML = `<div class="pub-list">${publicationCardHtml({ ...e, year: e.year || '—', title: e.title || 'Title…' }, editIndex !== null ? editIndex + 1 : 1)}</div>`;
+    if (current === 'talks') box.innerHTML = talksHtml([{ ...e, date: e.date || '—', title: e.title || 'Title…' }]);
+    if (current === 'teaching') box.innerHTML = `<div class="teach-grid">${teachingGroupHtml({ ...e, period: e.period || '—', role: e.role || 'Role…', courses: e.courses && e.courses.length ? e.courses : ['Course…'] })}</div>`;
+    if (current === 'scholar') box.innerHTML = `<div class="stats-row" style="margin-top:0">${[['citations','Citations'],['hindex','h-index'],['i10','i10-index']].map(([k,l]) => `<div class="stat-item"><div class="stat-num">${escapeHtml(e[k] || '—')}</div><div class="stat-label">${l}</div></div>`).join('')}</div><p class="stats-note">${scholarNoteHtml({ date: e.date || '—' })}</p>`;
+    if (current === 'reviews') box.innerHTML = `<div class="reviews-grid">${reviewCardHtml({ ...e, venue: e.venue || 'Venue…' })}</div>`;
+  } catch (err) { box.textContent = '…'; }
+}
+
+// ── list of entries ──
+function summary(item) {
+  const s = SCHEMAS[current].summary, when = item[s[0]];
+  const label = current === 'activities' || current === 'talks' ? formatMonth(when) : when;
+  if (current === 'scholar') return `<div class="when">${escapeHtml(when)}</div><div class="what">Citations <strong>${escapeHtml(item.citations)}</strong> · h-index <strong>${escapeHtml(item.hindex)}</strong> · i10-index <strong>${escapeHtml(item.i10)}</strong></div>`;
+  const rest = s.slice(1).map(k => k === 'text' || k === 'title' ? lightMarkup(item[k]) : `<strong>${escapeHtml(item[k])}</strong>`).join(' · ');
+  return `<div class="when">${escapeHtml(label)}</div><div class="what">${rest}</div>`;
+}
+function showList() {
+  $('count').textContent = items.length;
+  $('list').innerHTML = items.map((it, i) => `
+    <div class="entry${i === editIndex ? ' editing' : ''}">
+      ${summary(it)}
+      <div class="btns">
+        <button class="small" type="button" data-edit="${i}">Edit</button>
+        <button class="small danger" type="button" data-delete="${i}">Delete</button>
+      </div>
+    </div>`).join('');
+}
+function setEditing(i) {
+  editIndex = i;
+  $('formTitle').innerHTML = i === null ? 'New entry' : `<span class="editing-note">Editing entry ${i + 1}</span>`;
+  $('saveBtn').textContent = i === null ? 'Save entry' : 'Save changes';
+  $('cancelBtn').hidden = i === null;
+  fillForm(i === null ? null : items[i]);
+  showList();
+}
+
+async function openTab(name) {
+  current = name;
+  document.querySelectorAll('.tab').forEach(t => t.classList.toggle('active', t.dataset.tab === name));
+  $('fields').innerHTML = SCHEMAS[name].fields.map(fieldHtml).join('');
+  $('listTitle').textContent = SCHEMAS[name].title;
+  $('pageLink').href = SCHEMAS[name].page;
+  $('saveMsg').textContent = '';
+  items = await api(`/api/${name}`);
+  setEditing(null);
+  history.replaceState(null, '', `#${name}`);
+}
+
+$('fields').addEventListener('input', preview);
+$('fields').addEventListener('change', preview);
+$('cancelBtn').addEventListener('click', () => setEditing(null));
+
+$('entryForm').addEventListener('submit', async e => {
+  e.preventDefault();
+  const editing = editIndex !== null;
+  try {
+    items = await api(`/api/${current}/${editing ? 'update' : 'add'}`, editing ? { index: editIndex, item: readForm() } : { item: readForm() });
+    setEditing(null);
+    $('saveMsg').className = 'msg ok'; $('saveMsg').textContent = editing ? 'Changes saved.' : 'Saved. Publish when you are ready.';
+  } catch (err) { $('saveMsg').className = 'msg err'; $('saveMsg').textContent = err.message; }
+});
+
+$('list').addEventListener('click', async e => {
+  const edit = e.target.closest('[data-edit]'), del = e.target.closest('[data-delete]');
+  if (edit) { setEditing(+edit.dataset.edit); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  if (del && confirm('Delete this entry?')) {
+    try { items = await api(`/api/${current}/delete`, { index: +del.dataset.delete }); setEditing(null); }
+    catch (err) { alert(err.message); }
+  }
+});
+
+$('publishBtn').addEventListener('click', async () => {
+  $('publishBtn').disabled = true; $('pubMsg').className = 'msg'; $('pubMsg').textContent = 'Publishing…';
+  try { const r = await api('/api/publish', {}); $('pubMsg').className = 'msg ok'; $('pubMsg').textContent = r.message; }
+  catch (err) { $('pubMsg').className = 'msg err'; $('pubMsg').textContent = err.message; }
+  $('publishBtn').disabled = false;
+});
+
+// The form only works with admin.py running on this computer.
+api('/api/schema').then(s => {
+  SCHEMAS = s;
+  $('tabs').innerHTML = Object.entries(s).map(([k, v]) => `<button class="tab" type="button" data-tab="${k}">${v.title}</button>`).join('');
+  $('tabs').addEventListener('click', e => { const t = e.target.closest('[data-tab]'); if (t) openTab(t.dataset.tab); });
+  $('app').hidden = false;
+  const start = location.hash.slice(1);
+  openTab(s[start] ? start : 'activities');
+}).catch(() => { $('offline').hidden = false; });
+</script>
+</body>
+</html>

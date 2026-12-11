@@ -1,0 +1,54 @@
+[
+  {
+    "date": "2026-12",
+    "text": "Participated in the **Journée autour du doctorat 2026** organised by the Société informatique de France (SIF), 8 December 2026."
+  },
+  {
+    "date": "2026-11",
+    "text": "Presented the poster **Learning Physics from Shape: AI Models for Mesh Simulation** at SEARCH 2026, Amiens, France."
+  },
+  {
+    "date": "2026-10",
+    "text": "Presented the poster **Adjacency-Aware Graph Transformers for Learning Mesh Dynamics** at IA2 2026, Le Touquet-Paris-Plage, France."
+  },
+  {
+    "date": "2026-09",
+    "text": "Presented our paper **Adjacency-Aware Graph Transformers for Learning Mesh Dynamics** at IEEE RAAICON 2026, JUST, Jashore, Bangladesh. [publications](publications.html)"
+  },
+  {
+    "date": "2026-06",
+    "text": "Participated in **PFIA 2026** (Plate-Forme Intelligence Artificielle), Arras, France."
+  },
+  {
+    "date": "2026",
+    "text": "Reviewed 2 submissions for WISE 2026 (Web Information Systems Engineering). [reviews](reviews.html)"
+  },
+  {
+    "date": "2026",
+    "text": "Presented a poster at [ICETSD 2026](https://icetsd.just.edu.bd/), JUST, Bangladesh."
+  },
+  {
+    "date": "2025-07",
+    "text": "Presented the poster **Learning 3D Molecular Representation: A Graph Transformer Approach** at the 2SIC Conference, UPJV, Amiens, France."
+  },
+  {
+    "date": "2025-06",
+    "text": "Presented **Scalable Graph Neural Network for Learning Mesh Graphs** at NCCIA-2025, JUST, Jashore, Bangladesh."
+  },
+  {
+    "date": "2025-06",
+    "text": "Presented my thesis hypothesis at JDD'25 (Journée des Doctorants)."
+  },
+  {
+    "date": "2025-06",
+    "text": "Gave a talk on **Scalable Graph Representation Learning** at MAIA IA-Optim."
+  },
+  {
+    "date": "2025",
+    "text": "Reviewed 3 conference articles for IJCNN 2025. [reviews](reviews.html)"
+  },
+  {
+    "date": "2024",
+    "text": "Started my PhD at [CRIL](https://www.cril.univ-artois.fr/), Université d'Artois, on graph-based learning for non-uniform 3D objects, supervised by Prof. Saïd Jabbour and Dr. Wissem Inoubli."
+  }
+]

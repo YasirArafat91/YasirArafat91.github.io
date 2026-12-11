@@ -1,0 +1,50 @@
+[
+  {
+    "venue": "International Conference on Web Information Systems Engineering 2026",
+    "short": "WISE 2026",
+    "details": "WISE 2026 · CMT",
+    "count": 2,
+    "countLabel": "Papers Reviewed",
+    "kind": "Special Track on Knowledge Graphs and RAG on the Web",
+    "year": 2026,
+    "note": "Reviewed 2 submissions on knowledge graphs and graph-based retrieval-augmented generation (GraphRAG) for WISE 2026.",
+    "icon": "globe"
+  },
+  {
+    "venue": "The Journal of Supercomputing",
+    "short": "Springer's Journal of Supercomputing",
+    "details": "Springer · ISSN 0920-8542",
+    "count": 3,
+    "countLabel": "Manuscripts Reviewed",
+    "kind": "International peer-reviewed journal",
+    "year": 2025,
+    "note": "Recognized by certificate of contribution for reviewing 3 manuscripts in 2025.",
+    "icon": "book"
+  },
+  {
+    "venue": "International Journal of Computational Intelligence and Applications",
+    "short": "IJCIA",
+    "details": "IJCIA · World Scientific",
+    "count": 1,
+    "countLabel": "Manuscript Reviewed",
+    "kind": "International peer-reviewed journal",
+    "year": 2025,
+    "note": "Contributed 1 manuscript review in 2025 for this international computational intelligence journal.",
+    "icon": "clock"
+  },
+  {
+    "venue": "International Joint Conference on Neural Networks 2025",
+    "short": "IJCNN 2025",
+    "details": "IJCNN 2025 · IEEE · CMT",
+    "count": 3,
+    "countLabel": "Articles Reviewed",
+    "kind": "Top-tier IEEE neural networks conference",
+    "year": 2025,
+    "note": "Reviewed 3 conference articles for IJCNN 2025 via Microsoft CMT review system.",
+    "link": {
+      "label": "CMT Portal →",
+      "url": "https://cmt3.research.microsoft.com/IJCNN2025"
+    },
+    "icon": "people"
+  }
+]

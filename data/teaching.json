@@ -1,0 +1,44 @@
+[
+  {
+    "start": 2025,
+    "period": "2025 – 2026",
+    "role": "Teaching Assistant (doctoral teaching)",
+    "institution": "Université d'Artois, CRIL, Lens, France",
+    "level": "L3",
+    "courses": [
+      "Technologies Émergentes: Rust (URNE project) — 30 h"
+    ],
+    "note": ""
+  },
+  {
+    "start": 2018,
+    "period": "April 2018 – Present",
+    "role": "Assistant Professor",
+    "institution": "Dept. of Computer Science & Engineering, Jashore University of Science and Technology, Bangladesh",
+    "level": "B.Sc. & M.Sc.",
+    "courses": [
+      "Artificial Intelligence",
+      "Machine Learning",
+      "Pattern Recognition",
+      "Computer Vision",
+      "Bioinformatics"
+    ],
+    "note": "Supervision of B.Sc. and M.Sc. theses and research projects."
+  },
+  {
+    "start": 2014,
+    "period": "September 2014 – April 2018",
+    "role": "Lecturer",
+    "institution": "Dept. of Computer Science & Engineering, Jashore University of Science and Technology, Bangladesh",
+    "level": "B.Sc.",
+    "courses": [
+      "Computer Fundamentals",
+      "Programming",
+      "Data Structures and Algorithms",
+      "Algorithm Analysis and Design",
+      "Digital Logic Design",
+      "Microprocessors"
+    ],
+    "note": "Supervision of undergraduate projects and theses."
+  }
+]

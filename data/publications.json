@@ -1,0 +1,146 @@
+[
+  {
+    "year": 2026,
+    "title": "Adjacency-Aware Graph Transformers for Learning Mesh Dynamics",
+    "authors": "**Md Yasir Arafat**, Wissem Inoubli, Saïd Jabbour",
+    "venue": "2026 IEEE 5th International Conference on Robotics, Automation, Artificial Intelligence and Internet-of-Things (RAAICON), Jashore University of Science and Technology (JUST), Jashore, Bangladesh, 18–19 Sept. 2026. ISBN: 979-8-3195-3824-6",
+    "status": "Accepted · To Appear",
+    "links": [
+      {
+        "label": "Code",
+        "url": "https://github.com/YasirArafat91/aagt-mesh"
+      }
+    ],
+    "tags": [
+      "IEEE Conference Paper",
+      "Graph Transformers",
+      "Mesh Simulation"
+    ]
+  },
+  {
+    "year": 2025,
+    "title": "An Efficient Convolution Neural Network-based Novel Framework for Potato Leaf Diseases Classification and Identification",
+    "authors": "Md Yasir Arafat, Sawrnali Khatun, Monishanker Halder, Mohammad Nowsin Amin Sheikh, Md Nasim Adnan, Sk Shalauddin Kabir",
+    "venue": "IAENG International Journal of Computer Science, Vol. 52(7), 2025",
+    "status": "",
+    "links": [
+      {
+        "label": "Full Text (IAENG)",
+        "url": "https://www.iaeng.org/IJCS/issues_v52/issue_7/IJCS_52_7_31.pdf"
+      },
+      {
+        "label": "ResearchGate",
+        "url": "https://www.researchgate.net/publication/393399066_An_Efficient_Convolution_Neural_Network-based_Novel_Framework_for_Potato_Leaf_Diseases_Classification_and_Identification"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/scholar?q=%22An+Efficient+Convolution+Neural+Network-based+Novel+Framework+for+Potato+Leaf+Diseases+Classification+and+Identification%22"
+      }
+    ],
+    "tags": [
+      "Computer Vision",
+      "Deep Learning"
+    ]
+  },
+  {
+    "year": 2023,
+    "title": "Automatic Text Summarization Based on Extractive-Abstractive Method",
+    "authors": "Md. Ahsan Habib, Romana Rahman Ema, Tajul Islam, Md. Yasir Arafat, Mahedi Hasan",
+    "venue": "Radioelectronic and Computer Systems, Vol. 106(2), 2023",
+    "status": "",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.32620/reks.2023.2.01"
+      },
+      {
+        "label": "Full Text (PDF)",
+        "url": "https://nti.khai.edu/index.php/reks/article/view/reks.2023.2.01/2062"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/scholar?q=%22Automatic+Text+Summarization+Based+on+Extractive-Abstractive+Method%22"
+      }
+    ],
+    "tags": [
+      "NLP"
+    ]
+  },
+  {
+    "year": 2022,
+    "title": "Protein Secondary Structure Prediction Using Hybrid Recurrent Neural Networks",
+    "authors": "Romana Rahman Ema, A. Khatun, M. A. Hossain, Mostafijur Rahman Akhond, Nazmul Hossain, Md. Yasir Arafat",
+    "venue": "Journal of Computer Science, Vol. 18(7), pp. 599–611, 2022",
+    "status": "",
+    "links": [
+      {
+        "label": "DOI",
+        "url": "https://doi.org/10.3844/jcssp.2022.599.611"
+      },
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/scholar?q=%22Protein+Secondary+Structure+Prediction+Using+Hybrid+Recurrent+Neural+Networks%22"
+      }
+    ],
+    "tags": [
+      "Deep Learning",
+      "Bioinformatics"
+    ]
+  },
+  {
+    "year": 2017,
+    "title": "Technical Challenges of Cloud Forensics and Suggested Solutions",
+    "authors": "Md. Yasir Arafat, Bipasha Mondal, Sreeti Rani",
+    "venue": "International Journal of Scientific and Engineering Research, Vol. 8(8), 2017",
+    "status": "",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/scholar?q=%22Technical+Challenges+of+Cloud+Forensics+and+Suggested+Solutions%22"
+      },
+      {
+        "label": "Full Text (ResearchGate)",
+        "url": "https://www.researchgate.net/profile/Md-Arafat-32/publication/320335485_Technical_Challenges_of_Cloud_Forensics_and_Suggested_Solutions/links/59de65ed458515376b29dd89/Technical-Challenges-of-Cloud-Forensics-and-Suggested-Solutions.pdf"
+      }
+    ],
+    "tags": [
+      "Cloud Forensics"
+    ]
+  },
+  {
+    "year": 2016,
+    "title": "JUSTCE: A Secured and Reliable E-Learning Portal",
+    "authors": "Md. Kamrul Islam, Md. Yasir Arafat, Ahsan-Ul Ambia",
+    "venue": "International Journal of Scientific and Engineering Research, Vol. 7(7), 2016",
+    "status": "",
+    "links": [
+      {
+        "label": "ResearchGate",
+        "url": "https://www.researchgate.net/publication/306000097_JUSTCE_A_Secured_and_Reliable_E-learning_Portal"
+      }
+    ],
+    "tags": [
+      "E-Learning"
+    ]
+  },
+  {
+    "year": 2014,
+    "title": "Redundant Reduced LZW (RRLZW) Technique of Lossless Data Compression",
+    "authors": "Md. Kamrul Islam, Md. Yasir Arafat",
+    "venue": "International Journal of Advanced Research in Computer Science, Vol. 5(6), 2014",
+    "status": "",
+    "links": [
+      {
+        "label": "Google Scholar",
+        "url": "https://scholar.google.com/scholar?q=%22Redundant+Reduced+LZW+%28RRLZW%29+Technique+of+Lossless+Data+Compression%22"
+      },
+      {
+        "label": "ResearchGate",
+        "url": "https://www.researchgate.net/publication/320335563_Redundant_Reduced_LZW_RRLZW_Technique_of_Lossless_Data_Compression"
+      }
+    ],
+    "tags": [
+      "Algorithms"
+    ]
+  }
+]
