@@ -10,7 +10,7 @@
 <meta property="og:type" content="website">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,600;1,9..144,300&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=202612121415">
+<link rel="stylesheet" href="assets/css/style.css?v=202612121500">
 </head>
 <body class="subpage">
 
@@ -25,6 +25,17 @@
     <h2 class="section-title">Research Publications</h2>
     <p class="section-sub">Peer-reviewed journal articles and conference contributions. Full list and citations on <a href="https://scholar.google.com/citations?user=7-J5DYwAAAAJ&amp;hl=en" target="_blank" style="color:var(--blue);text-decoration:none;">Google Scholar →</a>, <a href="https://orcid.org/0000-0002-4278-147X" target="_blank" style="color:var(--blue);text-decoration:none;">ORCID →</a> and <a href="https://www.researchgate.net/profile/Md-Arafat-3" target="_blank" style="color:var(--blue);text-decoration:none;">ResearchGate →</a></p>
 
+    <!-- Citation numbers come from data/scholar.json (Citations tab in admin.html). -->
+    <div class="pub-metrics">
+      <div class="stats-row">
+        <div class="stat-item"><div class="stat-num" data-count="publications">7</div><div class="stat-label">Publications</div></div>
+        <div class="stat-item"><div class="stat-num" data-scholar="citations">42</div><div class="stat-label">Citations</div></div>
+        <div class="stat-item"><div class="stat-num" data-scholar="hindex">4</div><div class="stat-label">h-index</div></div>
+        <div class="stat-item"><div class="stat-num" data-scholar="i10">2</div><div class="stat-label">i10-index</div></div>
+      </div>
+      <p class="stats-note" data-scholar="note">Citation metrics from <a href="https://scholar.google.com/citations?user=7-J5DYwAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar</a>, updated Dec 2026 · <a href="https://orcid.org/0000-0002-4278-147X" target="_blank" rel="noopener">ORCID</a>.</p>
+    </div>
+
     <!-- Entries come from data/publications.json. Add or edit them with the local form: run `python3 admin.py`, then open http://localhost:8000/admin.html -->
     <div class="pub-filters" id="pubFilters"></div>
 
@@ -37,7 +48,7 @@
 </main>
 
 <div id="site-footer"></div>
-<script src="assets/js/render.js?v=202612121415"></script>
-<script src="assets/js/main.js?v=202612121415"></script>
+<script src="assets/js/render.js?v=202612121500"></script>
+<script src="assets/js/main.js?v=202612121500"></script>
 </body>
 </html>
