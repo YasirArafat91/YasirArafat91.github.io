@@ -1,51 +1,5 @@
 [
   {
-    "id": "iot-health-monitoring",
-    "category": "research",
-    "title": "IoT-Based Health Monitoring System with Fitness & Diet Recommendation",
-    "role": "Principal Investigator",
-    "start": 2023,
-    "period": "July 2023 – June 2024",
-    "funded": "yes",
-    "funder": "Jashore University of Science and Technology",
-    "amount": "150,000 BDT (~$1,250 USD)",
-    "details": "",
-    "summary": "Designed and led a machine learning-driven health monitoring system integrating IoT sensors with personalized fitness and dietary recommendation algorithms. The system enables real-time health data collection and intelligent adaptive recommendations.",
-    "description": "",
-    "outcomes": [],
-    "tags": [
-      "IoT",
-      "Machine Learning",
-      "Python",
-      "Health AI",
-      "Recommendation Systems"
-    ],
-    "links": [],
-    "image": ""
-  },
-  {
-    "id": "heqep-it-facilities",
-    "category": "development",
-    "title": "Integration of IT Facilities in Teaching-Learning Activities",
-    "role": "Sub-Project Management Team (SPMT) member",
-    "start": 2017,
-    "period": "May 2017 – April 2018",
-    "funded": "yes",
-    "funder": "HEQEP / University Grant Commission, Bangladesh",
-    "amount": "1.21 crore BDT (~$121,000 USD)",
-    "details": "",
-    "summary": "Sub-Project Management Team member for a large-scale ICT integration initiative at the Department of Environmental Science and Technology, funded by the University Grant Commission of Bangladesh under the HEQEP project.",
-    "description": "",
-    "outcomes": [],
-    "tags": [
-      "ICT",
-      "e-Learning",
-      "Educational Technology"
-    ],
-    "links": [],
-    "image": ""
-  },
-  {
     "id": "aagt-mesh",
     "category": "research",
     "title": "AAGT-Mesh: Adjacency-Aware Graph Transformers for Learning Mesh Dynamics",
@@ -97,6 +51,30 @@
     "image": ""
   },
   {
+    "id": "iot-health-monitoring",
+    "category": "research",
+    "title": "IoT-Based Health Monitoring System with Fitness & Diet Recommendation",
+    "role": "Principal Investigator",
+    "start": 2023,
+    "period": "July 2023 – June 2024",
+    "funded": "yes",
+    "funder": "Jashore University of Science and Technology",
+    "amount": "150,000 BDT (~$1,250 USD)",
+    "details": "",
+    "summary": "Designed and led a machine learning-driven health monitoring system integrating IoT sensors with personalized fitness and dietary recommendation algorithms. The system enables real-time health data collection and intelligent adaptive recommendations.",
+    "description": "",
+    "outcomes": [],
+    "tags": [
+      "IoT",
+      "Machine Learning",
+      "Python",
+      "Health AI",
+      "Recommendation Systems"
+    ],
+    "links": [],
+    "image": ""
+  },
+  {
     "id": "bangla-english-summarization",
     "category": "research",
     "title": "Cross-Language Text Summarization (Bangla–English)",
@@ -116,6 +94,28 @@
       "Bangla",
       "Transformer",
       "Python"
+    ],
+    "links": [],
+    "image": ""
+  },
+  {
+    "id": "heqep-it-facilities",
+    "category": "development",
+    "title": "Integration of IT Facilities in Teaching-Learning Activities",
+    "role": "Sub-Project Management Team (SPMT) member",
+    "start": 2017,
+    "period": "May 2017 – April 2018",
+    "funded": "yes",
+    "funder": "HEQEP / University Grant Commission, Bangladesh",
+    "amount": "1.21 crore BDT (~$121,000 USD)",
+    "details": "",
+    "summary": "Sub-Project Management Team member for a large-scale ICT integration initiative at the Department of Environmental Science and Technology, funded by the University Grant Commission of Bangladesh under the HEQEP project.",
+    "description": "",
+    "outcomes": [],
+    "tags": [
+      "ICT",
+      "e-Learning",
+      "Educational Technology"
     ],
     "links": [],
     "image": ""
@@ -165,95 +165,6 @@
       "Data Compression",
       "LZW",
       "Huffman"
-    ],
-    "links": [],
-    "image": ""
-  },
-  {
-    "id": "justce-elearning",
-    "category": "development",
-    "title": "JUSTCE: A Secured and Reliable E-Learning Portal",
-    "role": "Developer · Dept. of CSE, JUST",
-    "start": 2016,
-    "period": "2016",
-    "funded": "no",
-    "funder": "",
-    "amount": "",
-    "details": "**Output:** Published in IJSER, Vol. 7(7), 2016",
-    "summary": "A secure e-learning portal for the Department of Computer Science and Engineering at JUST, providing course materials and online learning activities for students and teachers.",
-    "description": "",
-    "outcomes": [],
-    "tags": [
-      "Web Development",
-      "e-Learning",
-      "Security"
-    ],
-    "links": [],
-    "image": ""
-  },
-  {
-    "id": "garment-dyeing-erp",
-    "category": "development",
-    "title": "ERP System for the Garment Dyeing Industry",
-    "role": ".NET Programmer · SOFTWORKS Ltd.",
-    "start": 2014,
-    "period": "Feb 2014 – Sep 2014",
-    "funded": "no",
-    "funder": "",
-    "amount": "",
-    "details": "",
-    "summary": "Enterprise resource planning (ERP) software for garment dyeing companies, developed with .NET technologies as part of an agile team.",
-    "description": "",
-    "outcomes": [],
-    "tags": [
-      "C#",
-      ".NET",
-      "ERP"
-    ],
-    "links": [],
-    "image": ""
-  },
-  {
-    "id": "medicine-inventory",
-    "category": "development",
-    "title": "Medicine Warehouse Inventory Management System",
-    "role": ".NET Programmer · SOFTWORKS Ltd.",
-    "start": 2014,
-    "period": "2014",
-    "funded": "no",
-    "funder": "",
-    "amount": "",
-    "details": "",
-    "summary": "Inventory management system for a medicine warehouse, developed with .NET technologies.",
-    "description": "",
-    "outcomes": [],
-    "tags": [
-      "C#",
-      ".NET",
-      "Inventory Management"
-    ],
-    "links": [],
-    "image": ""
-  },
-  {
-    "id": "in-house-business-apps",
-    "category": "development",
-    "title": "In-House Business Applications",
-    "role": "Junior .NET Developer · AutoInformatik.AG",
-    "start": 2013,
-    "period": "Apr 2013 – Jan 2014",
-    "funded": "no",
-    "funder": "",
-    "amount": "",
-    "details": "",
-    "summary": "Development and testing of in-house business applications with ASP.NET and desktop application frameworks.",
-    "description": "",
-    "outcomes": [],
-    "tags": [
-      "ASP.NET",
-      "C#",
-      "Desktop Apps",
-      "Testing"
     ],
     "links": [],
     "image": ""
