@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Local website server with entry forms for Activities, Publications, Talks, Reviews, Teaching and Citations.
+"""Local website server with entry forms for Timeline, Publications, Projects, Talks, Reviews, Teaching and Citations.
 
 Run:   python3 admin.py
 Open:  http://localhost:8000/admin.html   (the forms)
@@ -28,9 +28,9 @@ YEAR_RE = r"^(19|20)\d{2}$"
 # links (one "Label | https://..." per line), link (a single "Label | https://...").
 # The same definitions drive the form in admin.html (sent via /api/schema).
 SCHEMAS = {
-    "activities": {
-        "title": "Activities",
-        "page": "activities.html",
+    "timeline": {
+        "title": "Timeline",
+        "page": "timeline.html",
         "summary": ["date", "text"],
         "fields": [
             {"name": "date", "label": "Date", "type": "date", "required": True,
@@ -55,6 +55,49 @@ SCHEMAS = {
             {"name": "links", "label": "Links", "type": "links",
              "hint": "One per line: Label | https://…  e.g. DOI | https://doi.org/…"},
             {"name": "tags", "label": "Tags", "type": "list", "hint": "One per line, e.g. Deep Learning"},
+        ],
+    },
+    "projects": {
+        "title": "Projects",
+        "page": "projects.html",
+        "summary": ["start", "category", "title"],
+        # "only": the field is shown and stored for those categories only.
+        "fields": [
+            {"name": "category", "label": "Category", "type": "select", "required": True,
+             "options": ["research", "development", "academic"],
+             "hint": "research = your own research · development = software / institutional · academic = a student project you supervised."},
+            {"name": "start", "label": "Year (for sorting)", "type": "year", "required": True,
+             "hint": "Start year. Newest first."},
+            {"name": "title", "label": "Title", "type": "text", "required": True, "max": 300},
+            {"name": "id", "label": "Page name", "type": "slug", "max": 60,
+             "hint": "Short name for the detail page link, e.g. aagt-mesh → project.html?p=aagt-mesh. Empty = made from the title."},
+            {"name": "level", "label": "Level", "type": "select", "only": ["academic"],
+             "options": ["B.Sc.", "M.Sc."]},
+            {"name": "kind", "label": "Project type", "type": "select", "only": ["academic"],
+             "options": ["Research", "Hardware", "Software"]},
+            {"name": "students", "label": "Students", "type": "list", "only": ["academic"], "max": 120,
+             "hint": "One name per line."},
+            {"name": "role", "label": "Your role", "type": "text", "max": 200,
+             "hint": "e.g. Principal Investigator · Supervisor · Co-supervisor · PhD research, CRIL"},
+            {"name": "period", "label": "Period as shown", "type": "text", "max": 80,
+             "hint": "e.g. July 2023 – June 2024. Empty = the year."},
+            {"name": "funded", "label": "Funded?", "type": "select", "required": True, "options": ["no", "yes"],
+             "hint": "A funded research project counts as a Research Grant. Every funded project counts in Funded Projects on the About page."},
+            {"name": "funder", "label": "Funding agency", "type": "text", "max": 200, "when": {"funded": "yes"}},
+            {"name": "amount", "label": "Amount", "type": "text", "max": 120, "when": {"funded": "yes"},
+             "hint": "e.g. 150,000 BDT (~$1,250 USD)"},
+            {"name": "details", "label": "Other details", "type": "text", "max": 400,
+             "hint": "Optional, e.g. **Supervisor:** Prof. X · **Paper:** IEEE RAAICON 2026"},
+            {"name": "summary", "label": "Short summary (card)", "type": "textarea", "required": True, "max": 700},
+            {"name": "description", "label": "Full description (detail page)", "type": "longtext", "max": 8000,
+             "hint": "Leave a blank line between paragraphs. Empty = the short summary is used."},
+            {"name": "outcomes", "label": "Outcomes", "type": "list", "max": 400,
+             "hint": "One per line, e.g. a publication, a thesis, an award. [label](https://…) for a link."},
+            {"name": "tags", "label": "Tags", "type": "list", "hint": "One per line, e.g. Machine Learning"},
+            {"name": "links", "label": "Links", "type": "links",
+             "hint": "One per line: Label | https://…  e.g. GitHub | https://github.com/…"},
+            {"name": "image", "label": "Image", "type": "text", "max": 200,
+             "hint": "Optional, a file in the site folder, e.g. assets/projects/aagt-mesh.png"},
         ],
     },
     "talks": {
@@ -135,10 +178,10 @@ SCHEMAS = {
 
 
 def sort_key(name):
-    if name in ("activities", "talks", "scholar"):
+    if name in ("timeline", "talks", "scholar"):
         # newest first; a less precise date (2026) goes after the exact ones of that year
         return lambda i: (str(i["date"]) + "-00-00")[:10]
-    if name == "teaching":
+    if name in ("teaching", "projects"):
         return lambda i: int(i["start"])
     return lambda i: int(i["year"])
 
@@ -175,6 +218,17 @@ def clean(name, data):
     out = {}
     for f in SCHEMAS[name]["fields"]:
         key, kind, raw = f["name"], f["type"], data.get(f["name"])
+        if "only" in f and data.get("category") not in f["only"]:
+            continue
+        if "when" in f and any(data.get(k) != v for k, v in f["when"].items()):
+            continue
+        if kind == "longtext":
+            paras = [" ".join(p.split()) for p in re.split(r"\n\s*\n", str(raw or ""))]
+            text = "\n\n".join(p for p in paras if p)
+            if len(text) > f.get("max", 600):
+                raise ValueError(f'{f["label"]} is too long (max {f.get("max", 600)} characters).')
+            out[key] = text
+            continue
         if kind in ("list", "links"):
             lines = raw if isinstance(raw, list) else str(raw or "").splitlines()
             lines = [l.strip() if isinstance(l, str) else l for l in lines]
@@ -216,6 +270,10 @@ def clean(name, data):
             if not re.match(DATE_RE, text):
                 raise ValueError(f'{f["label"]} must look like 2026, 2026-11 or 2026-11-03.')
             out[key] = text
+        elif kind == "slug":
+            if not re.match(r"^[a-z0-9]+(-[a-z0-9]+)*$", text):
+                raise ValueError(f'{f["label"]} may use only lowercase letters, digits and dashes, e.g. aagt-mesh.')
+            out[key] = text
         elif kind == "select":
             if text not in f["options"]:
                 raise ValueError(f'{f["label"]} must be one of: {", ".join(f["options"])}.')
@@ -223,6 +281,18 @@ def clean(name, data):
         else:
             out[key] = text
     return out
+
+
+def give_id(item, others):
+    """Projects: make a page name from the title when empty, and keep it unique."""
+    if "id" not in [f["name"] for f in SCHEMAS.get("projects", {}).get("fields", [])]:
+        return item
+    base = item.get("id") or re.sub(r"-+", "-", re.sub(r"[^a-z0-9]+", "-", item["title"].lower())).strip("-")[:50].strip("-") or "project"
+    taken = {o.get("id") for o in others}
+    new, n = base, 2
+    while new in taken:
+        new, n = f"{base}-{n}", n + 1
+    return {"id": new, **{k: v for k, v in item.items() if k != "id"}}
 
 
 def git(*args):
@@ -281,9 +351,15 @@ class Handler(SimpleHTTPRequestHandler):
                 if not isinstance(idx, int) or not 0 <= idx < len(items):
                     raise ValueError("Entry not found. Reload the page and try again.")
             if action == "add":
-                items.insert(0, clean(name, data.get("item", {})))  # newest on top among equals
+                item = clean(name, data.get("item", {}))
+                if name == "projects":
+                    item = give_id(item, items)
+                items.insert(0, item)  # newest on top among equals
             elif action == "update":
-                items[data["index"]] = clean(name, data.get("item", {}))
+                item = clean(name, data.get("item", {}))
+                if name == "projects":
+                    item = give_id(item, items[:data["index"]] + items[data["index"] + 1:])
+                items[data["index"]] = item
             else:
                 items.pop(data["index"])
         except ValueError as e:

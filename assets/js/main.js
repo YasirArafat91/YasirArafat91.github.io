@@ -2,7 +2,7 @@
 // Edit the menu, the photo, the status line, the name or the title here; every page uses this file.
 const NAV_LINKS = [
   ['index.html',        'About'],
-  ['activities.html',   'Activities'],
+  ['timeline.html',     'Timeline'],
   ['research.html',     'Research'],
   ['publications.html', 'Publications'],
   ['projects.html',     'Projects'],
@@ -64,7 +64,8 @@ const pageOf = url => new URL(url, location.href).pathname.split('/').pop() || '
 })();
 
 function markActive() {
-  const here = pageOf(location.href);
+  // a project's detail page belongs to Projects in the menu
+  const here = pageOf(location.href) === 'project.html' ? 'projects.html' : pageOf(location.href);
   document.querySelectorAll('.side-menu a').forEach(a =>
     a.classList.toggle('active', a.dataset.page === here));
 }
@@ -134,18 +135,36 @@ document.addEventListener('submit', e => {
   location.href = `mailto:${CONTACT_EMAIL}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 });
 
-// Project category filter
+// Project filters: #projFilters filters the whole page, #acadFilters the student projects.
+// Each entry lists the keys it answers to in data-keys; a section with nothing left is hidden.
 document.addEventListener('click', e => {
-  if (!e.target.matches('#projFilters .filter-btn')) return;
-  document.querySelectorAll('#projFilters .filter-btn').forEach(b => b.classList.remove('active'));
-  e.target.classList.add('active');
-  const cat = e.target.dataset.cat;
-  document.querySelectorAll('#projList .proj-item').forEach(item => {
-    item.style.display = (cat === 'all' || item.dataset.cat === cat) ? 'flex' : 'none';
+  const btn = e.target.closest('#projFilters .filter-btn, #acadFilters .filter-btn');
+  if (!btn) return;
+  const bar = btn.parentElement, key = btn.dataset.filter;
+  bar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b === btn));
+  if (bar.id === 'projFilters') {
+    const acadBar = document.getElementById('acadFilters');
+    if (acadBar) acadBar.querySelectorAll('.filter-btn').forEach(b => b.classList.toggle('active', b.dataset.filter === 'all'));
+  }
+  const scope = bar.id === 'acadFilters' ? document.getElementById('acadList') : document.querySelector('main');
+  scope.querySelectorAll('.proj-item').forEach(item => {
+    item.style.display = key === 'all' || item.dataset.keys.split(' ').includes(key) ? '' : 'none';
   });
+  // hide year groups and whole sections that have nothing left to show
+  scope.querySelectorAll('.proj-group').forEach(g =>
+    g.style.display = [...g.querySelectorAll('.proj-item')].some(i => i.style.display !== 'none') ? '' : 'none');
+  if (bar.id === 'projFilters') {
+    ['#projList', '#acadList', '#devList'].forEach(sel => {
+      const list = document.querySelector(sel);
+      if (!list) return;
+      const block = list.closest('.proj-block');
+      if (!list.querySelector('.proj-item')) return; // empty blocks stay hidden
+      block.style.display = [...list.querySelectorAll('.proj-item')].some(i => i.style.display !== 'none') ? '' : 'none';
+    });
+  }
 });
 
-// Data-driven lists (activities, publications, talks, reviews) are drawn by assets/js/render.js.
+// Data-driven lists (timeline, publications, projects, talks, reviews, teaching) are drawn by assets/js/render.js.
 
 
 // Fade-in on scroll

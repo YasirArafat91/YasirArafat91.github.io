@@ -7,7 +7,7 @@
 <title>Admin — Site data</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:opsz,wght@9..144,600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/css/style.css?v=202612121500">
+<link rel="stylesheet" href="assets/css/style.css?v=202612201200">
 <style>
   body { padding: 0 !important; background: var(--surface); }
   .admin { max-width: 920px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
@@ -89,7 +89,7 @@
   </div>
 </div>
 
-<script src="assets/js/render.js?v=202612121500"></script>
+<script src="assets/js/render.js?v=202612201200"></script>
 <script>
 const $ = id => document.getElementById(id);
 let SCHEMAS = {}, current = null, items = [], editIndex = null;
@@ -105,12 +105,15 @@ async function api(path, body) {
 const linkToLine = l => l && l.url ? `${l.label} | ${l.url}` : '';
 function fieldHtml(f) {
   const id = `f_${f.name}`, req = f.required ? ' <span class="req">*</span>' : '';
-  const wide = ['textarea', 'links', 'list'].includes(f.type) || ['title', 'authors', 'venue', 'note', 'text'].includes(f.name);
+  const wide = ['textarea', 'longtext', 'links', 'list'].includes(f.type) || ['title', 'authors', 'venue', 'note', 'text', 'details', 'role'].includes(f.name);
   let input;
   if (f.type === 'select') input = `<select id="${id}">${f.options.map(o => `<option>${o}</option>`).join('')}</select>`;
   else if (['textarea', 'links', 'list'].includes(f.type)) input = `<textarea id="${id}" placeholder="${f.type === 'links' ? 'DOI | https://doi.org/…' : ''}"></textarea>`;
+  else if (f.type === 'longtext') input = `<textarea id="${id}" style="min-height:180px"></textarea>`;
   else input = `<input id="${id}" ${f.type === 'number' || f.type === 'year' ? 'inputmode="numeric"' : ''} placeholder="${{ year: '2026', date: '2026-12', number: '0' }[f.type] || ''}">`;
-  return `<div class="field${wide ? ' wide' : ''}"><label for="${id}">${f.label}${req}</label>${input}${f.hint ? `<p class="hint">${escapeHtml(f.hint)}</p>` : ''}</div>`;
+  // data-only / data-when: the field is shown only for some categories, or when another field has a value
+  const cond = (f.only ? ` data-only="${f.only.join(' ')}"` : '') + (f.when ? ` data-when='${JSON.stringify(f.when)}'` : '');
+  return `<div class="field${wide ? ' wide' : ''}"${cond}><label for="${id}">${f.label}${req}</label>${input}${f.hint ? `<p class="hint">${escapeHtml(f.hint)}</p>` : ''}</div>`;
 }
 function readForm() {
   const out = {};
@@ -137,11 +140,24 @@ function fillForm(item) {
 }
 
 // ── preview: drawn with the same code as the public pages ──
+function updateVisibility() {
+  const val = name => { const el = $(`f_${name}`); return el ? el.value : undefined; };
+  document.querySelectorAll('#fields .field').forEach(el => {
+    const only = el.dataset.only ? el.dataset.only.split(' ') : null;
+    const when = el.dataset.when ? JSON.parse(el.dataset.when) : null;
+    el.hidden = (only && !only.includes(val('category'))) || (when && Object.entries(when).some(([k, v]) => val(k) !== v));
+  });
+}
 function preview() {
+  updateVisibility();
   const e = readForm(), box = $('preview');
   try {
-    if (current === 'activities') box.innerHTML = activitiesHtml([{ date: e.date || '—', text: e.text || 'Your text…' }]);
+    if (current === 'timeline') box.innerHTML = timelineHtml([{ date: e.date || '—', text: e.text || 'Your text…' }]);
     if (current === 'publications') box.innerHTML = `<div class="pub-list">${publicationCardHtml({ ...e, year: e.year || '—', title: e.title || 'Title…' }, editIndex !== null ? editIndex + 1 : 1)}</div>`;
+    if (current === 'projects') {
+      const p = { ...e, title: e.title || 'Title…', start: e.start || '—' };
+      box.innerHTML = p.category === 'academic' ? academicHtml([p]) : `<div class="pub-list">${projectCardHtml(p, 1)}</div>`;
+    }
     if (current === 'talks') box.innerHTML = talksHtml([{ ...e, date: e.date || '—', title: e.title || 'Title…' }]);
     if (current === 'teaching') box.innerHTML = `<div class="teach-grid">${teachingGroupHtml({ ...e, period: e.period || '—', role: e.role || 'Role…', courses: e.courses && e.courses.length ? e.courses : ['Course…'] })}</div>`;
     if (current === 'scholar') box.innerHTML = `<div class="stats-row" style="margin-top:0">${[['citations','Citations'],['hindex','h-index'],['i10','i10-index']].map(([k,l]) => `<div class="stat-item"><div class="stat-num">${escapeHtml(e[k] || '—')}</div><div class="stat-label">${l}</div></div>`).join('')}</div><p class="stats-note">${scholarNoteHtml({ date: e.date || '—' })}</p>`;
@@ -152,7 +168,7 @@ function preview() {
 // ── list of entries ──
 function summary(item) {
   const s = SCHEMAS[current].summary, when = item[s[0]];
-  const label = current === 'activities' || current === 'talks' ? formatMonth(when) : when;
+  const label = current === 'timeline' || current === 'talks' ? formatMonth(when) : when;
   if (current === 'scholar') return `<div class="when">${escapeHtml(when)}</div><div class="what">Citations <strong>${escapeHtml(item.citations)}</strong> · h-index <strong>${escapeHtml(item.hindex)}</strong> · i10-index <strong>${escapeHtml(item.i10)}</strong></div>`;
   const rest = s.slice(1).map(k => k === 'text' || k === 'title' ? lightMarkup(item[k]) : `<strong>${escapeHtml(item[k])}</strong>`).join(' · ');
   return `<div class="when">${escapeHtml(label)}</div><div class="what">${rest}</div>`;
@@ -226,7 +242,7 @@ api('/api/schema').then(s => {
   $('tabs').addEventListener('click', e => { const t = e.target.closest('[data-tab]'); if (t) openTab(t.dataset.tab); });
   $('app').hidden = false;
   const start = location.hash.slice(1);
-  openTab(s[start] ? start : 'activities');
+  openTab(s[start] ? start : 'timeline');
 }).catch(() => { $('offline').hidden = false; });
 </script>
 </body>
